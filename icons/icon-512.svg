@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Fondo redondeado -->
+  <rect width="512" height="512" rx="100" fill="#1a1a2e"/>
+
+  <!-- Círculo de fondo del ícono -->
+  <circle cx="256" cy="210" r="155" fill="#0f3460"/>
+
+  <!-- Carrito de mercado estilizado -->
+  <!-- Mango del carrito -->
+  <path d="M138 148 L160 148 L194 260 L336 260 L370 176 L178 176" 
+        stroke="#00b4d8" stroke-width="16" stroke-linecap="round" 
+        stroke-linejoin="round" fill="none"/>
+
+  <!-- Ruedas del carrito -->
+  <circle cx="218" cy="295" r="22" fill="#e91e8c"/>
+  <circle cx="312" cy="295" r="22" fill="#e91e8c"/>
+
+  <!-- Signo de peso $ -->
+  <text x="256" y="230" 
+        text-anchor="middle" 
+        font-family="Arial, sans-serif" 
+        font-size="72" 
+        font-weight="900" 
+        fill="#ffffff" 
+        opacity="0.9">$</text>
+
+  <!-- Texto inferior -->
+  <text x="256" y="415" 
+        text-anchor="middle" 
+        font-family="Arial, sans-serif" 
+        font-size="38" 
+        font-weight="700" 
+        fill="#9ab0cc" 
+        letter-spacing="3">MERCADO</text>
+
+  <!-- Subtítulo -->
+  <text x="256" y="458" 
+        text-anchor="middle" 
+        font-family="Arial, sans-serif" 
+        font-size="22" 
+        font-weight="400" 
+        fill="#637a95" 
+        letter-spacing="2">CONTROL</text>
+</svg>

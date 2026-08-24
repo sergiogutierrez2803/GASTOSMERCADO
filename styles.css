@@ -1,0 +1,823 @@
+/* ============================================================
+   Control de Mercado — styles.css
+   Mobile-first, diseño moderno con colores diferenciados
+   ============================================================ */
+
+/* ── Variables de diseño ─────────────────────────────────── */
+:root {
+  /* Colores base */
+  --bg-primary:    #1a1a2e;
+  --bg-secondary:  #16213e;
+  --bg-card:       #0f3460;
+  --bg-surface:    #1e2a4a;
+
+  /* Paola — rosa/fucsia */
+  --paola-primary:   #e91e8c;
+  --paola-light:     #ff6bb5;
+  --paola-soft:      rgba(233, 30, 140, 0.15);
+  --paola-border:    rgba(233, 30, 140, 0.4);
+
+  /* Sergio — azul/cian */
+  --sergio-primary:  #00b4d8;
+  --sergio-light:    #48cae4;
+  --sergio-soft:     rgba(0, 180, 216, 0.15);
+  --sergio-border:   rgba(0, 180, 216, 0.4);
+
+  /* Tipografía */
+  --text-primary:   #f0f4ff;
+  --text-secondary: #9ab0cc;
+  --text-muted:     #637a95;
+
+  /* Estados */
+  --success:  #00c896;
+  --warning:  #ffc107;
+  --danger:   #ff5252;
+
+  /* Espaciados y bordes */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --shadow:     0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.2);
+
+  /* Fuente */
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset y base ────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  padding-bottom: 40px;
+}
+
+/* ── Encabezado ──────────────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.3px;
+}
+
+.header-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+/* Botón reiniciar mes */
+.btn-reiniciar {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-reiniciar:hover,
+.btn-reiniciar:active {
+  border-color: var(--warning);
+  color: var(--warning);
+  background: rgba(255, 193, 7, 0.1);
+}
+
+/* ── Contenedor principal ────────────────────────────────── */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Tarjetas de presupuesto ─────────────────────────────── */
+.tarjetas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.tarjeta {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:active {
+  transform: scale(0.98);
+}
+
+/* Borde y acento Paola */
+.tarjeta-paola {
+  border-color: var(--paola-border);
+  background: linear-gradient(160deg, rgba(233,30,140,0.08) 0%, var(--bg-surface) 60%);
+}
+
+/* Borde y acento Sergio */
+.tarjeta-sergio {
+  border-color: var(--sergio-border);
+  background: linear-gradient(160deg, rgba(0,180,216,0.08) 0%, var(--bg-surface) 60%);
+}
+
+/* Encabezado de tarjeta */
+.tarjeta-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tarjeta-avatar {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.tarjeta-nombre {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tarjeta-paola .tarjeta-nombre { color: var(--paola-light); }
+.tarjeta-sergio .tarjeta-nombre { color: var(--sergio-light); }
+
+/* Datos de la tarjeta */
+.tarjeta-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tarjeta-dato {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.dato-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.dato-valor {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.dato-valor.presupuesto  { color: var(--text-secondary); }
+.dato-valor.gastado      { color: var(--warning); }
+.dato-valor.disponible   { color: var(--success); }
+
+/* Cuando el saldo es bajo */
+.disponible-bajo  { color: var(--warning) !important; }
+.disponible-critico { color: var(--danger) !important; }
+
+/* Barra de progreso */
+.barra-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.barra-fondo {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.barra-progreso {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 0%;
+}
+
+.barra-paola  { background: linear-gradient(90deg, var(--paola-primary), var(--paola-light)); }
+.barra-sergio { background: linear-gradient(90deg, var(--sergio-primary), var(--sergio-light)); }
+
+/* Barra de advertencia y crítica */
+.barra-warning { background: linear-gradient(90deg, #ff9800, #ffc107) !important; }
+.barra-danger  { background: linear-gradient(90deg, #f44336, #ff5252) !important; }
+
+.barra-porcentaje {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 30px;
+  text-align: right;
+}
+
+/* ── Sección formulario ──────────────────────────────────── */
+.formulario-section,
+.historial-section {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+/* Grupos del formulario */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Selector de persona (radio buttons custom) */
+.selector-persona {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.selector-opcion {
+  cursor: pointer;
+  display: block;
+}
+
+.selector-opcion input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.selector-texto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.04);
+  transition: all 0.2s ease;
+  user-select: none;
+  text-align: center;
+}
+
+/* Paola seleccionada */
+.selector-paola input[type="radio"]:checked + .selector-texto {
+  background: var(--paola-soft);
+  border-color: var(--paola-primary);
+  color: var(--paola-light);
+}
+
+/* Sergio seleccionado */
+.selector-sergio input[type="radio"]:checked + .selector-texto {
+  background: var(--sergio-soft);
+  border-color: var(--sergio-primary);
+  color: var(--sergio-light);
+}
+
+.selector-texto:hover {
+  border-color: rgba(255,255,255,0.25);
+  color: var(--text-primary);
+}
+
+/* Input con prefijo $ */
+.input-prefix-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.input-prefix-wrapper:focus-within {
+  border-color: rgba(255,255,255,0.35);
+}
+
+.input-prefix {
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.04);
+  border-right: 1px solid rgba(255,255,255,0.1);
+  height: 46px;
+  display: flex;
+  align-items: center;
+}
+
+/* Inputs de texto */
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: var(--font);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* El input dentro del wrapper con prefijo no tiene borde propio */
+.input-prefix-wrapper .form-input {
+  border: none;
+  background: transparent;
+  padding: 12px 14px;
+  border-radius: 0;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.35);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Quitar flechas del input number */
+.form-input[type="number"]::-webkit-inner-spin-button,
+.form-input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.form-input[type="number"] { -moz-appearance: textfield; }
+
+/* Error del formulario */
+.form-error {
+  font-size: 13px;
+  color: var(--danger);
+  min-height: 18px;
+  margin-bottom: 8px;
+  display: none;
+}
+
+.form-error.visible {
+  display: block;
+}
+
+/* Botón agregar gasto */
+.btn-agregar {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+
+.btn-agregar:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-icon { font-size: 17px; }
+
+/* ── Historial ───────────────────────────────────────────── */
+.historial-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.historial-header .section-title {
+  margin-bottom: 0;
+}
+
+.historial-contador {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.06);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+/* Filtros */
+.filtros {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtro-btn:hover {
+  border-color: rgba(255,255,255,0.3);
+  color: var(--text-primary);
+}
+
+.filtro-btn.filtro-activo {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.3);
+  color: var(--text-primary);
+}
+
+.filtro-paola-btn.filtro-activo {
+  background: var(--paola-soft);
+  border-color: var(--paola-primary);
+  color: var(--paola-light);
+}
+
+.filtro-sergio-btn.filtro-activo {
+  background: var(--sergio-soft);
+  border-color: var(--sergio-primary);
+  color: var(--sergio-light);
+}
+
+/* Lista de historial */
+.historial-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Ítem del historial */
+.historial-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-md);
+  border-left: 3px solid transparent;
+  transition: background 0.2s;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.historial-item.item-paola  { border-left-color: var(--paola-primary); }
+.historial-item.item-sergio { border-left-color: var(--sergio-primary); }
+
+.item-badge {
+  font-size: 20px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-persona {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.item-paola  .item-persona { color: var(--paola-light); }
+.item-sergio .item-persona { color: var(--sergio-light); }
+
+.item-descripcion {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-fecha {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.item-valor {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--danger);
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.item-valor::before { content: '-'; }
+
+/* Botón eliminar */
+.btn-eliminar {
+  background: transparent;
+  border: 1.5px solid rgba(255, 82, 82, 0.3);
+  color: rgba(255, 82, 82, 0.6);
+  border-radius: var(--radius-sm);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.btn-eliminar:hover,
+.btn-eliminar:active {
+  background: rgba(255, 82, 82, 0.15);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Estado vacío */
+.historial-vacio {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--text-muted);
+}
+
+.vacio-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.vacio-sub {
+  font-size: 12px;
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+/* ── Modal de confirmación ───────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.visible {
+  display: flex;
+}
+
+.modal {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.modal-icon {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.modal-titulo {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.modal-texto {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.modal-botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-modal {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-modal:active {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
+.btn-cancelar {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-secondary);
+}
+
+.btn-confirmar {
+  background: linear-gradient(135deg, var(--danger), #c62828);
+  color: #fff;
+}
+
+/* ── Toast / Notificación ────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(30, 42, 74, 0.97);
+  color: var(--text-primary);
+  padding: 12px 22px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+  z-index: 2000;
+  white-space: nowrap;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s;
+  opacity: 0;
+  pointer-events: none;
+  max-width: calc(100vw - 40px);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  padding: 20px 16px 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+
+/* Pantallas muy pequeñas (< 360px) */
+@media (max-width: 360px) {
+  .tarjetas-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tarjeta { padding: 12px; }
+  .dato-valor { font-size: 12px; }
+  .tarjeta-nombre { font-size: 14px; }
+}
+
+/* Pantallas medianas (tablet) */
+@media (min-width: 480px) {
+  .container { padding: 24px 20px; }
+  .tarjeta { padding: 20px; }
+  .dato-valor { font-size: 15px; }
+}
+
+/* Pantallas grandes (escritorio) */
+@media (min-width: 600px) {
+  .app-header { padding: 18px 28px; }
+  .header-title { font-size: 20px; }
+  .container { padding: 28px 24px; }
+}
+
+/* Modo oscuro del sistema (ya está en modo oscuro por defecto) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary:   #f0f4ff;
+    --bg-secondary: #e4eaf7;
+    --bg-card:      #d0dbf0;
+    --bg-surface:   #ffffff;
+    --text-primary:   #1a1a2e;
+    --text-secondary: #4a5568;
+    --text-muted:     #718096;
+  }
+  .form-input,
+  .input-prefix-wrapper {
+    background: rgba(0,0,0,0.04);
+    border-color: rgba(0,0,0,0.12);
+    color: #1a1a2e;
+  }
+  .historial-item {
+    background: rgba(0,0,0,0.04);
+  }
+}
+
+/* Reducir movimiento para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

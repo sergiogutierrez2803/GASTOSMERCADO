@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Control de gastos de mercado mensual para Paola y Sergio" />
+  <meta name="theme-color" content="#1a1a2e" />
+
+  <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Control Mercado" />
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Favicon e íconos Apple -->
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+
+  <title>Control de Mercado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="app-header">
+    <div class="header-content">
+      <span class="header-icon">🛒</span>
+      <div>
+        <h1 class="header-title">Control de Mercado</h1>
+        <p class="header-subtitle" id="mesActual"></p>
+      </div>
+    </div>
+    <button class="btn-reiniciar" id="btnReiniciar" onclick="confirmarReinicio()">
+      🔄 Reiniciar mes
+    </button>
+  </header>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="container">
+
+    <!-- Tarjetas de presupuesto -->
+    <section class="tarjetas-grid" aria-label="Resumen de presupuestos">
+
+      <!-- Tarjeta Paola -->
+      <article class="tarjeta tarjeta-paola" aria-label="Presupuesto Paola">
+        <div class="tarjeta-header">
+          <span class="tarjeta-avatar">👩</span>
+          <h2 class="tarjeta-nombre">Paola</h2>
+        </div>
+        <div class="tarjeta-body">
+          <div class="tarjeta-dato">
+            <span class="dato-label">Presupuesto</span>
+            <span class="dato-valor presupuesto">$500.000</span>
+          </div>
+          <div class="tarjeta-dato">
+            <span class="dato-label">Gastado</span>
+            <span class="dato-valor gastado" id="gastadoPaola">$0</span>
+          </div>
+          <div class="tarjeta-dato">
+            <span class="dato-label">Disponible</span>
+            <span class="dato-valor disponible" id="disponiblePaola">$500.000</span>
+          </div>
+        </div>
+        <!-- Barra de progreso -->
+        <div class="barra-container" aria-label="Progreso de gasto Paola">
+          <div class="barra-fondo">
+            <div class="barra-progreso barra-paola" id="barraPaola" style="width: 0%"></div>
+          </div>
+          <span class="barra-porcentaje" id="porcentajePaola">0%</span>
+        </div>
+      </article>
+
+      <!-- Tarjeta Sergio -->
+      <article class="tarjeta tarjeta-sergio" aria-label="Presupuesto Sergio">
+        <div class="tarjeta-header">
+          <span class="tarjeta-avatar">👨</span>
+          <h2 class="tarjeta-nombre">Sergio</h2>
+        </div>
+        <div class="tarjeta-body">
+          <div class="tarjeta-dato">
+            <span class="dato-label">Presupuesto</span>
+            <span class="dato-valor presupuesto">$500.000</span>
+          </div>
+          <div class="tarjeta-dato">
+            <span class="dato-label">Gastado</span>
+            <span class="dato-valor gastado" id="gastadoSergio">$0</span>
+          </div>
+          <div class="tarjeta-dato">
+            <span class="dato-label">Disponible</span>
+            <span class="dato-valor disponible" id="disponibleSergio">$500.000</span>
+          </div>
+        </div>
+        <!-- Barra de progreso -->
+        <div class="barra-container" aria-label="Progreso de gasto Sergio">
+          <div class="barra-fondo">
+            <div class="barra-progreso barra-sergio" id="barraSergio" style="width: 0%"></div>
+          </div>
+          <span class="barra-porcentaje" id="porcentajeSergio">0%</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ===== FORMULARIO DE GASTO ===== -->
+    <section class="formulario-section" aria-label="Registrar nuevo gasto">
+      <h2 class="section-title">➕ Registrar Gasto</h2>
+
+      <form class="formulario" id="formGasto" onsubmit="agregarGasto(event)" novalidate>
+
+        <!-- Selector de persona -->
+        <div class="form-group">
+          <label class="form-label">¿Para quién?</label>
+          <div class="selector-persona">
+            <label class="selector-opcion selector-paola">
+              <input type="radio" name="persona" value="Paola" id="radioPaola" required />
+              <span class="selector-texto">👩 Paola</span>
+            </label>
+            <label class="selector-opcion selector-sergio">
+              <input type="radio" name="persona" value="Sergio" id="radioSergio" />
+              <span class="selector-texto">👨 Sergio</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Valor del gasto -->
+        <div class="form-group">
+          <label class="form-label" for="inputValor">Valor del gasto</label>
+          <div class="input-prefix-wrapper">
+            <span class="input-prefix">$</span>
+            <input
+              type="number"
+              id="inputValor"
+              class="form-input"
+              placeholder="0"
+              min="1"
+              max="500000"
+              required
+              inputmode="numeric"
+              aria-label="Valor del gasto en pesos colombianos"
+            />
+          </div>
+        </div>
+
+        <!-- Descripción opcional -->
+        <div class="form-group">
+          <label class="form-label" for="inputDescripcion">Descripción <span class="opcional">(opcional)</span></label>
+          <input
+            type="text"
+            id="inputDescripcion"
+            class="form-input"
+            placeholder="Ej: Verduras, carnes, lácteos..."
+            maxlength="80"
+            aria-label="Descripción del gasto"
+          />
+        </div>
+
+        <!-- Mensaje de error -->
+        <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+        <!-- Botón enviar -->
+        <button type="submit" class="btn-agregar">
+          <span class="btn-icon">✅</span> Agregar gasto
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ===== HISTORIAL DE GASTOS ===== -->
+    <section class="historial-section" aria-label="Historial de gastos">
+      <div class="historial-header">
+        <h2 class="section-title">📋 Historial de Gastos</h2>
+        <span class="historial-contador" id="historialContador">0 registros</span>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filtros" role="group" aria-label="Filtrar historial">
+        <button class="filtro-btn filtro-activo" data-filtro="todos" onclick="filtrarHistorial('todos')">Todos</button>
+        <button class="filtro-btn filtro-paola-btn" data-filtro="Paola" onclick="filtrarHistorial('Paola')">👩 Paola</button>
+        <button class="filtro-btn filtro-sergio-btn" data-filtro="Sergio" onclick="filtrarHistorial('Sergio')">👨 Sergio</button>
+      </div>
+
+      <!-- Lista de gastos -->
+      <ul class="historial-lista" id="historialLista" aria-label="Lista de gastos registrados">
+        <!-- Los ítems se generan con JavaScript -->
+      </ul>
+
+      <!-- Estado vacío -->
+      <div class="historial-vacio" id="historialVacio">
+        <span class="vacio-icon">🛍️</span>
+        <p>Aún no hay gastos registrados.</p>
+        <p class="vacio-sub">¡Empieza registrando tu primer gasto!</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===== MODAL DE CONFIRMACIÓN ===== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal">
+      <span class="modal-icon">⚠️</span>
+      <h3 class="modal-titulo" id="modalTitulo">¿Reiniciar el mes?</h3>
+      <p class="modal-texto">Esto eliminará todos los gastos registrados y devolverá los presupuestos a <strong>$500.000</strong> para cada persona.</p>
+      <div class="modal-botones">
+        <button class="btn-modal btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn-modal btn-confirmar" onclick="reiniciarMes()">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST DE NOTIFICACIONES ===== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="app-footer">
+    <p>Control de Mercado &copy; 2025 · Datos guardados localmente</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
